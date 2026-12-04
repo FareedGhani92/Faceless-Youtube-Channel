@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FACT-FACTORY Autopilot</title>
+<meta name="description" content="An automated faceless YouTube Shorts channel: trend-aware topics, researched scripts, neural voice, captions, rendering and scheduled uploads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident engineering portfolio for a self-running media studio.
+   IDEA: a factory production line; every Short rides a conveyor through stations.
+   PICTURE: a red factory floor with eight stations and 9:16 cards moving along.
+   COLOUR and TYPE: YouTube red field, ink black, white; electric blue only for "live". Archivo wide 800 + Archivo.
+   LAYOUT: full-width red hero with the line under the title, then calm white bands. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5d5f66,#a3a6ad);--line:light-dark(#e6e6e8,#2a2b2e);--soft:light-dark(#f5f5f6,#18191b);--red:#e8002d;--red2:#b80024;--blue:light-dark(#1f5eff,#6f9bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:19px;line-height:1.25}
+a{color:inherit}.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:66ch;font-size:17px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.fig{position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+nav .wrap{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-stretch:118%;font-weight:800;margin-right:auto;font-size:18px}
+nav .links{display:flex;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;opacity:.92;padding:6px 0}nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+@media(max-width:700px){nav .links{display:none}}
+</style>
+<nav><div class="wrap"><b>FACT-FACTORY</b><span class="links"><a href="#line">How it works</a><a href="#demo">Live demo</a><a href="#results">Results</a><a href="#engineering">Engineering</a></span><a id="ytlink" href="https://www.youtube.com/@FACT-FACTORY-j2d">Watch the channel ↗</a></div></nav>
+
+<style>
+.hero{background:var(--red);color:#fff;padding-bottom:0}
+.hero h1{font-size:clamp(36px,6vw,68px);max-width:15ch}
+.hero .lead{color:#ffe3e8;margin:18px 0 0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 28px;margin:34px 0 8px}
+.figs div{border-top:3px solid #fff;padding-top:10px}
+.figs strong{display:block;font-size:clamp(28px,4vw,46px);font-stretch:112%;font-weight:800;line-height:1;white-space:nowrap}
+.figs span{font-size:14px;color:#ffe3e8}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.floor{height:clamp(220px,26vw,300px);margin-top:28px}
+.card{animation:ride 14s linear infinite}
+@keyframes ride{from{transform:translateX(-140px)}to{transform:translateX(1340px)}}
+</style>
+<header class="band hero"><div class="wrap">
+  <h1>A YouTube channel that makes and publishes its own Shorts</h1>
+  <p class="lead">Every day at 6 PM Pakistan time, an automated pipeline picks a trending fact topic, researches it, writes and narrates a 30-second script, cuts footage, burns captions, renders a vertical video and uploads it. No camera, no editing, no manual uploads.</p>
+  <div class="figs" id="figs"></div>
+</div>
+<div class="fig floor" aria-label="Production line: Shorts move through eight stations from trend to upload">
+<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax meet" width="100%" height="100%" role="img">
+  <defs>
+    <linearGradient id="belt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a2a2e"/><stop offset="1" stop-color="#121214"/></linearGradient>
+    <linearGradient id="st" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd5dc"/></linearGradient>
+    <g id="short"><rect x="-22" y="-40" width="44" height="78" rx="7" fill="#fff"/><rect x="-22" y="-40" width="44" height="78" rx="7" fill="none" stroke="#111" stroke-opacity=".15"/><path d="M-7 -12 L9 -1 L-7 10 Z" fill="#e8002d"/><rect x="-14" y="22" width="28" height="4" rx="2" fill="#111" opacity=".25"/></g>
+  </defs>
+  <rect x="0" y="236" width="1200" height="64" fill="url(#belt)"/>
+  <g fill="#3a3a3f">
+    <circle cx="60" cy="268" r="16"/><circle cx="200" cy="268" r="16"/><circle cx="340" cy="268" r="16"/><circle cx="480" cy="268" r="16"/><circle cx="620" cy="268" r="16"/><circle cx="760" cy="268" r="16"/><circle cx="900" cy="268" r="16"/><circle cx="1040" cy="268" r="16"/><circle cx="1160" cy="268" r="16"/>
+  </g>
+  <rect x="0" y="232" width="1200" height="6" fill="#ff8aa0" opacity=".5"/>
+  <g id="stations" font-family="Archivo,sans-serif" font-size="15" font-weight="700" text-anchor="middle"></g>
+  <g class="card"><use href="#short" x="0" y="192"/></g>
+  <g class="card" style="animation-delay:-4.7s"><use href="#short" x="0" y="192"/></g>
+  <g class="card" style="animation-delay:-9.3s"><use href="#short" x="0" y="192"/></g>
+</svg>
+</div>
+</header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;border-top:2px solid var(--ink)}
+.step{padding:18px 22px 22px 0;border-bottom:1px solid var(--line)}
+.step p{margin:6px 0 8px;color:var(--mut);font-size:15.5px}
+.tool{font-size:13.5px;color:var(--ink);font-weight:600}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="line"><div class="wrap">
+  <h2>Eight stations, one Short every run</h2>
+  <p class="lead">Each station is a Python module with a fallback, so one failing service never stops the line. A bad step stops that video before it is published instead of shipping something broken.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.demo{background:var(--soft)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-top:30px}
+@media(max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.panel h3{display:flex;gap:10px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex:none}
+.note{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+button,input{font:inherit;font-size:16px}
+button{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer;font-weight:700}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input{width:100%;padding:11px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tl{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px}
+.tl li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0;font-size:15px}
+.tl small{color:var(--mut);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13.5px}
+.score{display:flex;align-items:baseline;gap:10px;margin-top:16px}
+.score strong{font-size:44px;font-stretch:112%;line-height:1}
+.checks{list-style:none;padding:0;margin:10px 0 0;font-size:14.5px}.checks li{padding:3px 0}
+.ok{color:#0a7d3c}.no{color:var(--red)}
+</style>
+<section class="band demo" id="demo"><div class="wrap">
+  <h2>Try two of the stations live</h2>
+  <p class="lead">These run as serverless functions next to this page. They are the same checks the pipeline makes before every upload.</p>
+  <div class="dgrid">
+    <div class="panel">
+      <h3><span class="dot"></span>Trend Radar</h3>
+      <p class="note">What Pakistan and the US are searching for right now, plus Wikipedia's most-read pages. The pipeline turns a fitting trend into an evergreen fact Short.</p>
+      <p><button id="tbtn" type="button">Fetch live trends</button></p>
+      <div id="tout"></div>
+    </div>
+    <form class="panel" id="tform">
+      <h3><span class="dot"></span>Title Lab</h3>
+      <p class="note">Scores a Short's title the way the pipeline does, using real YouTube search suggestions for the subject.</p>
+      <label for="subj">Subject</label><input id="subj" value="Greenland shark lifespan" autocomplete="off">
+      <label for="ttl">Draft title</label><input id="ttl" value="Why the Greenland Shark Can Live Over 400 Years" autocomplete="off">
+      <p><button type="submit">Score this title</button></p>
+      <div id="lout"></div>
+    </form>
+  </div>
+</div></section>
+
+<style>
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:30px}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px;padding:5px 0}
+.bar i{display:block;height:14px;background:var(--red);border-radius:3px}
+.bar b{text-align:right;font-weight:700;white-space:nowrap}
+.bar.low i{background:var(--mut);opacity:.5}
+.vids{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.vids a{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--line)}
+.thumb{width:54px;height:96px;border-radius:8px;background:linear-gradient(160deg,var(--red),var(--red2));display:grid;place-items:center;overflow:hidden;position:relative}
+.thumb::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);width:0;height:0;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.vids span{font-size:13.5px;color:var(--mut);display:block}.vids b{white-space:nowrap;font-size:15px}
+</style>
+<section class="band" id="results"><div class="wrap">
+  <h2 id="rtitle">Real results from a real channel</h2>
+  <p class="lead" id="rlead"></p>
+  <div class="rgrid">
+    <div><h3>Median views per Short, by topic</h3><p class="note">Used to re-weight the daily topic mix toward what the audience watches.</p><div id="bars" style="margin-top:12px"></div></div>
+    <div><h3>Most-watched Shorts</h3><p class="note">Every one written, voiced, edited and uploaded by the pipeline.</p><ul class="vids" id="top" style="margin-top:12px"></ul></div>
+  </div>
+</div></section>
+
+<style>
+.eng{background:#111;color:#f2f2f2}.eng .lead{color:#b9bbc1}
+.egrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 36px;margin-top:34px}
+.egrid div{border-top:3px solid var(--red);padding-top:14px}.egrid p{color:#b9bbc1;margin:8px 0 0;font-size:15.5px}
+@media(max-width:900px){.egrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.egrid{grid-template-columns:minmax(0,1fr)}}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}.stack span{border:1px solid #3a3b40;border-radius:99px;padding:5px 12px;font-size:14px}
+</style>
+<section class="band eng" id="engineering"><div class="wrap">
+  <h2>Built to run unattended</h2>
+  <p class="lead">The hard part of automation is not making one video. It is making three every day for months without anyone watching.</p>
+  <div class="egrid" id="eng"></div>
+  <div class="stack" id="stack"></div>
+</div></section>
+
+<style>
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<footer><div class="wrap"><span id="credit">FACT-FACTORY autopilot · Python, FFmpeg, YouTube Data API</span><span id="snap"></span></div></footer>
+
+<script id="site-data" type="application/json">{"channel": {"name": "FACT-FACTORY", "handle": "@FACT-FACTORY-j2d", "url": "https://www.youtube.com/@FACT-FACTORY-j2d"}, "author": {"name": "", "link": ""}, "totals": {"shorts": 367, "views": 64320, "likes": 552, "since": "2026-07-11", "snapshot": "2026-12-04"}, "niches": [{"key": "sports_facts", "label": "Sports records", "count": 50, "median": 115, "total": 13534}, {"key": "spiderman", "label": "Spider-Man lore", "count": 29, "median": 107, "total": 8474}, {"key": "football", "label": "Football history", "count": 74, "median": 101, "total": 20291}, {"key": "wildlife", "label": "Wildlife", "count": 18, "median": 64, "total": 4428}, {"key": "space_science", "label": "Space", "count": 18, "median": 41, "total": 1983}, {"key": "unsolved_mysteries", "label": "Unsolved mysteries", "count": 10, "median": 38, "total": 1393}, {"key": "strange_history", "label": "Strange history", "count": 16, "median": 37, "total": 909}, {"key": "history_stories", "label": "World history", "count": 29, "median": 29, "total": 1766}, {"key": "ai_tech_stories", "label": "AI & tech", "count": 68, "median": 26, "total": 5575}, {"key": "gta6", "label": "GTA 6", "count": 31, "median": 25, "total": 3769}, {"key": "business_cases", "label": "Business cases", "count": 20, "median": 16, "total": 1022}], "top": [{"id": "nIWcqOB5vJY", "title": "Maradona's Hand", "views": 1671, "niche": "Football history", "published": "2026-07-25"}, {"id": "7tfrHvx0lxk", "title": "Why Orcas Are Called Killer Whales 🐋", "views": 1585, "niche": "Wildlife", "published": "2026-08-19"}, {"id": "da9IAtfBvFw", "title": "Greece's Euro 2004 Upset", "views": 1283, "niche": "Football history", "published": "2026-08-16"}, {"id": "KjFksN0ohps", "title": "Why CJ Was Chosen From an Unknown Rapper", "views": 1272, "niche": "GTA 6", "published": "2026-11-23"}, {"id": "lDn0tzfxts0", "title": "Paolo Rossi's Hat-Trick That Knocked Out Brazil", "views": 1242, "niche": "Football history", "published": "2026-10-17"}, {"id": "_t33afFAZuk", "title": "Maradona's Secret Son", "views": 1229, "niche": "Football history", "published": "2026-08-16"}, {"id": "9t2F6O5STDA", "title": "Denmark's Shock Euro 1992 Win 🏆", "views": 1209, "niche": "Football history", "published": "2026-09-22"}, {"id": "6cGddJ6RE04", "title": "TikTok's Hidden Engine That Keeps You Hooked 🤯", "views": 1137, "niche": "AI & tech", "published": "2026-09-26"}], "recent": [{"id": "8gjtveOSZio", "title": "Maradona’s 5‑Man Run: The 1986 Goal of the Century", "views": 79, "niche": "Football history", "published": "2026-11-30"}, {"id": "w3fNH1lMi6Q", "title": "The Sandman's Unexpected Road from 1991 Film to 2022 Netflix Series", "views": 57, "niche": "Spider-Man lore", "published": "2026-11-30"}, {"id": "b3THRjaJiy4", "title": "Mike Tyson vs Michael Spinks: The 91‑second Upset", "views": 163, "niche": "Sports records", "published": "2026-11-30"}, {"id": "A9mUVWpyBvk", "title": "Leonida’s hidden geography and weird South Park cameo", "views": 6, "niche": "GTA 6", "published": "2026-11-30"}, {"id": "V7WuRikg-QM", "title": "Jason & Lucia: GTA 6’s First Dual Protagonists Explained", "views": 6, "niche": "GTA 6", "published": "2026-11-30"}, {"id": "Pt5nt6AI2b4", "title": "Why GTA VI Took 13 Years After GTA V", "views": 8, "niche": "GTA 6", "published": "2026-11-30"}], "trends": {"fetched": "2026-12-04T15:33:27", "items": [{"title": "jo bachay hain", "source": "Google Trends PK"}, {"title": "england under-19 cricket team", "source": "Google Trends PK"}, {"title": "new covid variant", "source": "Google Trends PK"}, {"title": "بانڈ", "source": "Google Trends PK"}, {"title": "taliban", "source": "Google Trends PK"}, {"title": "emma watson", "source": "Google Trends PK"}, {"title": "watch", "source": "Google Trends PK"}, {"title": "eetha", "source": "Google Trends PK"}, {"title": "big bash league", "source": "Google Trends PK"}, {"title": "taylor swift", "source": "Google Trends PK"}, {"title": "nc lottery", "source": "Google Trends US"}, {"title": "vladimir guerrero jr", "source": "Google Trends US"}, {"title": "sarov", "source": "Google Trends US"}, {"title": "sydney kings", "source": "Google Trends US"}, {"title": "detroit tigers", "source": "Google Trends US"}, {"title": "rosamund pike", "source": "Google Trends US"}]}, "title_lab": {"subject": "The Record-Breaking 10‑Minute Dive of the Cuvier’s Beaked Whale", "searches": ["record breaking 10th wicket partnership", "record breaking 10th wicket"], "previous": "Sperm Whale’s 2,250‑Metre Dive: Why It’s Not the Deepest", "previous_score": 50, "chosen": "Why the Cuvier’s Beaked Whale Beats the Sperm Whale’s Depth Record", "chosen_score": 85, "candidates": [{"title": "Why the Cuvier’s Beaked Whale Beats the Sperm Whale’s Depth Record", "score": 85}, {"title": "Cuvier’s Beaked Whale’s 10‑Minute, 2,250‑m Dive: The Deepest of All", "score": 85}, {"title": "10‑Minute Dive Mystery: How a Whale Holds Its Breath for 2,250 m", "score": 85}, {"title": "Cuvier’s Beaked Whale vs Sperm Whale: Who Holds the True Depth Crown?", "score": 85}, {"title": "Record‑Breaking 10‑Minute Dive Explained: Cuvier’s Beaked Whale’s Secrets", "score": 55}, {"title": "The 2,250‑metre Dive That Outsmarted the Sperm Whale – See How", "score": 50}], "real": true}}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('site-data').textContent || '{}');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('en-US');
+const $ = id => document.getElementById(id);
+const T = D.totals || {};
+
+const STATIONS = [
+  ['Trend', 'Trend Radar', 'Reads Google Trends (PK, US) and Wikipedia most-read; an LLM ties a fitting trend to an evergreen fact topic, or falls back to the topic pool.', 'Google Trends RSS, Wikipedia API'],
+  ['Research', 'Research', 'Pulls verified facts from Wikipedia before writing. No sources, no video.', 'Wikipedia REST API'],
+  ['Script', 'Script', '~80-word script with a hook, a payoff and a viewer question. Malformed replies are repaired or retried.', 'Groq → Gemini → OpenRouter → Pollinations'],
+  ['Title', 'Title Lab', 'Six alternative titles from real YouTube searches; the best-scoring one wins.', 'YouTube autocomplete, SEO score'],
+  ['Voice', 'Voiceover', 'Natural male narrator with tight pacing, generated locally on the CPU.', 'Kokoro-82M, edge-tts fallback'],
+  ['Visuals', 'Visuals', 'A new shot about every 2 seconds: stock video, NASA and Creative Commons photos, credited.', 'Pexels, Pixabay, NASA, Openverse'],
+  ['Render', 'Captions + render', 'Word-by-word karaoke captions, hook card, watermark, Ken Burns motion, music.', 'faster-whisper, FFmpeg, libass'],
+  ['Upload', 'Publish', 'Uploads at 6 PM PKT with tags, sources, AI disclosure, first comment and playlist.', 'YouTube Data API v3, launchd'],
+];
+
+$('figs').innerHTML = [
+  [fmt(T.shorts), 'Shorts published'], [fmt(T.views), 'total views'],
+  ['3 a day', 'at 6 PM PKT'], ['0', 'manual edits per video'],
+].map(([v, l]) => `<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('');
+
+$('stations').innerHTML = STATIONS.map(([s], i) => {
+  const x = 75 + i * 150;
+  return `<g transform="translate(${x},0)"><rect x="-58" y="34" width="116" height="92" rx="10" fill="url(#st)"/><rect x="-58" y="118" width="116" height="10" fill="#111" opacity=".18"/><rect x="-6" y="128" width="12" height="106" fill="#2a2a2e"/><circle cx="0" cy="62" r="15" fill="#e8002d"/><text x="0" y="67" fill="#fff" font-size="14">${i + 1}</text><text x="0" y="104" fill="#111">${esc(s)}</text></g>`;
+}).join('');
+
+$('steps').innerHTML = STATIONS.map(([, name, what, tool], i) =>
+  `<div class="step"><h3>${i + 1}. ${esc(name)}</h3><p>${esc(what)}</p><div class="tool">${esc(tool)}</div></div>`).join('');
+
+/* ---------- Results ---------- */
+const since = T.since ? new Date(T.since + 'T00:00:00').toLocaleDateString('en-GB', {month: 'long', year: 'numeric'}) : '';
+$('rlead').textContent = `${fmt(T.shorts)} Shorts and ${fmt(T.views)} views since ${since}, all made by the pipeline. Numbers from the YouTube Data API, ${T.snapshot || ''}.`;
+const niches = D.niches || [];
+const maxMed = Math.max(1, ...niches.map(n => n.median));
+$('bars').innerHTML = niches.map((n, i) =>
+  `<div class="bar${i > 4 ? ' low' : ''}"><span>${esc(n.label)}</span><i style="width:${(n.median / maxMed * 100).toFixed(1)}%"></i><b>${fmt(n.median)}</b></div>`).join('');
+$('top').innerHTML = (D.top || []).slice(0, 6).map(v =>
+  `<li><a href="https://youtube.com/shorts/${encodeURIComponent(v.id)}"><span class="thumb"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" onerror="this.remove()"></span><div>${esc(v.title)}<span>${esc(v.niche)} · ${esc(v.published)}</span></div><b>${fmt(v.views)}</b></a></li>`).join('');
+
+/* ---------- Engineering ---------- */
+$('eng').innerHTML = [
+  ['Catch-up scheduler', 'A launchd job checks every five minutes. Missed slots retry when the laptop wakes, a file lock prevents overlapping batches, and accepted video IDs are saved so nothing uploads twice.'],
+  ['Provider fallbacks', 'Every external service has a backup: four LLM providers, three footage sources plus AI images, two voice engines. Quota errors move to the next one.'],
+  ['Quality gates', 'Production stops for missing research, a hook that does not match the narration, narration outside 18–45 s, or placeholder footage.'],
+  ['Data-driven topics', 'Channel stats are pulled from the YouTube Data and Analytics APIs; the topic rotation is re-weighted toward niches with higher median views.'],
+  ['Policy-safe output', 'AI narration is disclosed, sources and Creative Commons credits go in each description, religion and banned topics are filtered, and story angles rotate to avoid repetitive content.'],
+  ['Engagement loop', 'Each Short ends with a question, the channel posts it as the first comment, and the Short joins a per-topic playlist with a subscribe link.'],
+].map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+$('stack').innerHTML = ['Python 3.11', 'FFmpeg', 'YouTube Data API v3', 'YouTube Analytics API', 'Groq', 'Gemini', 'Kokoro TTS', 'faster-whisper', 'Pexels / Pixabay', 'NASA Images', 'Openverse', 'macOS launchd', 'Vercel serverless']
+  .map(s => `<span>${esc(s)}</span>`).join('');
+const A = D.author || {};
+if (A.name) $('credit').innerHTML = `Built by ${A.link ? `<a href="${esc(A.link)}">${esc(A.name)}</a>` : esc(A.name)} · FACT-FACTORY autopilot`;
+$('snap').textContent = T.snapshot ? `Channel data as of ${T.snapshot}` : '';
+
+/* ---------- Live demos (fall back to saved results when /api is unavailable) ---------- */
+async function api(path) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
+  try { const r = await fetch(path, {signal: ctl.signal}); if (!r.ok) throw new Error(r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+const savedNote = 'Live functions run on the deployed site; showing a saved snapshot.';
+
+$('tbtn').addEventListener('click', async () => {
+  const out = $('tout'), btn = $('tbtn');
+  btn.disabled = true; btn.textContent = 'Fetching…';
+  try {
+    const d = await api('/api/trends');
+    const S = d.sources || {};
+    const rows = [['Pakistan', S.google_pk], ['United States', S.google_us], ['Wikipedia', S.wikipedia]]
+      .filter(([, l]) => l && l.length);
+    out.innerHTML = rows.map(([name, l]) => `<h3 style="margin-top:16px">${esc(name)}</h3><ul class="tl">${l.slice(0, 6).map(i =>
+      `<li><span>${esc(i.title)}</span><small>${esc(i.traffic || (i.views ? fmt(i.views) + ' reads' : ''))}</small></li>`).join('')}</ul>`).join('')
+      + `<p class="note">Live · ${esc(new Date(d.fetched).toLocaleTimeString())}</p>`;
+  } catch (e) {
+    const t = D.trends || {};
+    out.innerHTML = `<ul class="tl">${(t.items || []).slice(0, 10).map(i =>
+      `<li><span>${esc(i.title)}</span><small>${esc(i.source)}</small></li>`).join('')}</ul><p class="note">${esc(savedNote)} ${t.fetched ? 'Saved ' + esc(String(t.fetched).slice(0, 16).replace('T', ' ')) + ' PKT.' : ''}</p>`;
+  } finally { btn.disabled = false; btn.textContent = 'Fetch live trends'; }
+});
+
+/* Same rules as api/title_lab.py, so scoring also works offline. */
+const CUR = ['why','how','what','secret','never','truth','impossible','hidden','actually','really','if','nobody','strange','only','first','?'];
+const STOP = new Set('the a an of to and why how for in on is was what who his her its that this with from by at as vs became made real story facts fact did does do are were be than into'.split(' '));
+const core = s => new Set((String(s).toLowerCase().match(/[a-z0-9']+/g) || []).filter(w => !STOP.has(w) && w.length > 2));
+function score(title, subject, searches) {
+  const t = title.toLowerCase(), kw = [...core(subject)];
+  const letters = title.replace(/[^A-Za-z]/g, ''); const caps = letters ? letters.replace(/[^A-Z]/g, '').length / letters.length : 0;
+  const sw = new Set(searches.flatMap(q => [...core(q)])); const extra = [...core(title)].filter(w => sw.has(w) && !kw.includes(w));
+  const checks = [
+    {label: '25-70 characters', points: 30, ok: title.length >= 25 && title.length <= 70, tip: `${title.length} characters`},
+    {label: 'Names the subject', points: 35, ok: !kw.length || kw.filter(w => t.includes(w)).length >= Math.max(1, Math.floor(kw.length / 2)), tip: 'Put the real subject in the title'},
+    {label: 'Curiosity hook', points: 15, ok: CUR.some(w => t.includes(w)) || /\d/.test(title), tip: 'Add a why/how, a number or a curiosity word'},
+    {label: 'Not shouting', points: 5, ok: caps < 0.6, tip: 'Mostly-caps titles read as spam'},
+    {label: 'Uses words people search', points: 15, ok: extra.length > 0, tip: searches.length ? 'Borrow a word from the suggestions' : 'Needs live search suggestions'},
+  ];
+  const total = checks.slice(0, 4).reduce((a, c) => a + (c.ok ? c.points : 0), 0) + Math.min(15, 5 * extra.length);
+  return {title, score: Math.min(100, total), checks};
+}
+function renderScore(s) {
+  return `<div class="score"><strong>${s.score}</strong><span>/ 100</span></div><ul class="checks">${s.checks.map(c =>
+    `<li class="${c.ok ? 'ok' : 'no'}">${c.ok ? '✓' : '✗'} ${esc(c.label)}${c.ok ? '' : ` <span style="color:var(--mut)">— ${esc(c.tip)}</span>`}</li>`).join('')}</ul>`;
+}
+$('tform').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const subject = $('subj').value.trim(), title = $('ttl').value.trim() || subject, out = $('lout');
+  if (!subject) { out.innerHTML = '<p class="note no">Add a subject first.</p>'; return; }
+  out.innerHTML = '<p class="note">Scoring…</p>';
+  try {
+    const d = await api(`/api/title_lab?subject=${encodeURIComponent(subject)}&title=${encodeURIComponent(title)}`);
+    out.innerHTML = renderScore(d.draft)
+      + (d.searches.length ? `<p class="note">What people search on YouTube:</p><div class="chips">${d.searches.slice(0, 10).map(s => `<span>${esc(s)}</span>`).join('')}</div>` : '')
+      + (d.alternatives.length ? `<h3 style="margin-top:18px">AI alternatives</h3><ul class="tl">${d.alternatives.map(a => `<li><span>${esc(a.title)}</span><small>${a.score}</small></li>`).join('')}</ul>` : '')
+      + `<p class="note">Live${d.ai_enabled ? '' : ' · AI alternatives appear when a GROQ_API_KEY is set on the server'}.</p>`;
+  } catch (e) {
+    const lab = D.title_lab || {};
+    out.innerHTML = renderScore(score(title, subject, []))
+      + (lab.candidates && lab.candidates.length ? `<h3 style="margin-top:18px">${lab.real ? 'A real Title Lab run' : 'Example ranking'}: ${esc(lab.subject)}</h3><ul class="tl">${lab.candidates.map(c => `<li><span>${esc(c.title)}</span><small>${c.score}</small></li>`).join('')}</ul>` : '')
+      + `<p class="note">${esc(savedNote)}</p>`;
+  }
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[
+  {
+    "day": "2026-11-16",
+    "slot": 0,
+    "title": "Sri Lanka's 2009 Lahore Attack and Test Cricket's Return to Pakistan",
+    "niche": "sports_facts",
+    "why": "PAK v SL Test series underway; Pakistan is the top audience; sports median 120",
+    "probe": {
+      "found": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2009_attack_on_the_Sri_Lanka_national_cricket_team"
+      ],
+      "chars": 2400
+    },
+    "attempts": 0
+  },
+  {
+    "day": "2026-11-16",
+    "slot": 1,
+    "title": "The Origin of Venom the Symbiote",
+    "niche": "spiderman",
+    "why": "Spider-Man is the channel's best niche (median 349, best 1,128)",
+    "probe": {
+      "found": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Symbiote_(comics)"
+      ],
+      "chars": 2400
+    },
+    "attempts": 0
+  },
+  {
+    "day": "2026-11-16",
+    "slot": 2,
+    "title": "Why Grand Theft Auto VI Took 13 Years",
+    "niche": "gaming",
+    "why": "GTA 6 launches 19 Nov 2026; peak search demand this week",
+    "probe": {
+      "found": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+      ],
+      "chars": 2399
+    },
+    "attempts": 0
+  }
+]

@@ -1,0 +1,20 @@
+# --- Core (required) ---
+kokoro-onnx>=0.4.0       # OPEN-SOURCE voice (Kokoro-82M, Apache-2.0, CPU) — default TTS
+soundfile>=0.12.1        # writes Kokoro audio to disk
+edge-tts>=6.1.9          # free fallback TTS (Microsoft cloud, no GPU, no API key)
+requests>=2.31.0         # HTTP for stock footage + LLM APIs
+Pillow>=10.0.0           # Thumbnail generation
+PyYAML>=6.0              # config.yaml
+python-dotenv>=1.0.0     # .env secrets
+
+# --- YouTube auto-upload (required for uploading) ---
+google-api-python-client>=2.100.0
+google-auth-oauthlib>=1.1.0
+google-auth-httplib2>=0.1.1
+
+# --- Captions / burned-in subtitles (optional, CPU-friendly) ---
+# Comment these out if you don't want auto-captions; the pipeline still runs.
+faster-whisper>=1.0.0
+
+# NOTE: FFmpeg is required but installed separately (already detected on this machine).
+#       https://ffmpeg.org/download.html

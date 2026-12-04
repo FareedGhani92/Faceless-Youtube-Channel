@@ -1,0 +1,208 @@
+# ============================================================================
+#  FACELESS YOUTUBE AUTOPILOT — control panel  (SHORTS / KNOWLEDGE edition)
+#  Edit this file to change how the channel behaves. No code changes needed.
+# ============================================================================
+
+channel:
+  name: "FACT-FACTORY"        # rename to your brand
+  # The three "knowledge / what & how" niches you selected. Topics auto-rotate
+  # across them so the channel stays varied (which also helps YouTube see the
+  # content as original, not repetitive — see COMPLIANCE.md).
+  # Available pools: ai_tech_stories | business_cases | history_stories
+  #                  ai_experiments | animated_edu | football
+  #                  wildlife | strange_history | unsolved_mysteries | space_science
+  # Broadened beyond tech so the channel isn't a single-topic feed: tech is now
+  # 1 of 7 in the rotation instead of 1 of 3.
+  niches:
+    # Re-weighted 17 Nov 2026 from 294 Shorts (median views): spiderman 349,
+    # sports_facts 120, football 100, space 65, wildlife 43 vs history 29,
+    # AI 25, business 16. Repeating a niche makes it more likely to be drawn.
+    # Re-weighted 4 Dec 2026 from November medians: wildlife 142, football 122,
+    # spiderman 80, sports_facts 30 (down from 111 all-time), space 20 (but
+    # one 1,042-view hit). Wildlife up, sports facts down.
+    - football
+    - football
+    - wildlife
+    - wildlife
+    - spiderman
+    - spiderman
+    - sports_facts
+    - space_science
+    # Previous rotation (low medians): ai_tech_stories, business_cases,
+    # history_stories, strange_history, unsolved_mysteries
+  default_language: "en"
+
+video:
+  # SHORTS = vertical 9:16. Keep this for a Shorts channel.
+  resolution: "1080x1920"
+  fps: 30
+  target_seconds: 30            # ultra-short punchy Shorts (max completion rate)
+  min_seconds: 18
+  max_seconds: 45               # stay a "classic" Short
+  background_music: true        # add royalty-free .mp3s to assets/music/
+  music_volume: 0.10
+  captions: true                # big burned captions — essential for Shorts
+  caption_style:
+    font: "Arial Bold"
+    fontsize: 66                # large bold font for mobile vertical
+    primary_color: "&H00FFFFFF" # inactive words: white (ASS AABBGGRR)
+    outline_color: "&H00000000" # black outline
+    outline: 5                  # thick outline for readability against footage
+    shadow: 2
+    alignment: 2                # 2 = bottom-center, 5 = middle-center
+    margin_v: 600               # push captions up into the thumb-safe zone
+    words_per_chunk: 3          # words visible at once
+    animate: true               # word-by-word highlight (viral karaoke style)
+    highlight_color: "&H0000D7FF" # active word: gold
+
+voice:
+  # OPEN-SOURCE voice by default: Kokoro-82M (Apache-2.0, open weights, CPU).
+  # engine: "kokoro" (open) | "edge" (free MS cloud fallback) | "piper" (offline)
+  engine: "kokoro"
+  kokoro_voice: "am_michael"    # deep male narrator. Others: am_adam, am_onyx,
+                                # bm_george (British), af_heart (female)...
+  kokoro_autodownload: true     # fetch the ~330MB model on first use if missing
+  name: "en-US-ChristopherNeural"  # used only if it falls back to edge
+  rate: "+10%"                  # body/default speaking rate (crisp modern Shorts tempo)
+  pitch: "+0Hz"
+  # Natural pacing: tight, high-energy delivery with zero dead air to prevent swipe-away
+  pacing:
+    enabled: true
+    sentence_gap_ms: 140        # tight beat between sentences (no dead space)
+    section_gap_ms: 120         # snappy transition right after the hook
+    opening_rate: "+10%"        # energetic opening line to immediately hook viewers
+
+script:
+  # gemini / openrouter (from YAAS) are skipped instantly unless their free key
+  # is in .env (GEMINI_API_KEY from aistudio.google.com/apikey, OPENROUTER_API_KEY)
+  providers: ["groq", "gemini", "openrouter", "pollinations", "ollama"]
+  gemini_models: ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+  openrouter_model: "meta-llama/llama-3.3-70b-instruct:free"
+  groq_model: "openai/gpt-oss-120b"               # Llama 3.3 was retired by Groq
+  groq_fallback_model: "openai/gpt-oss-20b"       # smaller/faster if 120b throttles
+  words_target: 80              # ~32-34s of narration — tighter = higher completion + loops
+  # The writer randomly rotates through these story ANGLES so no two videos
+  # share the same structure — the core defense against the "mass-produced /
+  # repetitive content" monetization rule. Add/remove freely.
+  angles:
+    - "open with a shocking single fact, then explain how it happened"
+    - "myth vs reality: state a common belief, then reveal the truth"
+    - "a countdown of 3 turning points that changed everything"
+    - "one decision that changed the entire outcome"
+    - "start at the dramatic peak, then rewind to explain how we got there"
+    - "what almost no one knows about this story"
+
+visuals:
+  # nasa: real NASA photos, only for space keywords. openverse: real Creative
+  # Commons photos (credited in the description) before falling back to AI art.
+  sources: ["nasa", "pexels", "pixabay", "openverse", "pollinations"]
+  clips_per_video: 13           # a new visual every ~2s — fast cuts hold retention
+  ken_burns: true
+
+# ---------------------------------------------------------------------------
+#  VIDEO STYLE — FOOTAGE ONLY. The stickman/sketch format was removed: real
+#  data showed footage ~100 views vs sketch ~0. Every video uses real footage.
+# ---------------------------------------------------------------------------
+content_styles:
+  active: ["footage"]
+  footage:                        # real stock video + AI photos
+    visual_sources: ["nasa", "pexels", "pixabay", "openverse", "pollinations"]
+    image_prompt_suffix: ", cinematic photo, dramatic lighting, high quality, 4k"
+    ken_burns: true
+    draw_in: false
+    caption_primary: "&H00FFFFFF"   # white text
+    caption_outline: "&H00000000"   # black outline
+
+upload:
+  enabled: true                 # autonomous uploading is ON
+  privacy: "public"             # videos go LIVE automatically (no manual review)
+  category_id: "27"             # 27 = Education (fits the knowledge niche)
+  made_for_kids: false
+  # POLICY: we auto-disclose AI narration and keep metadata honest. See COMPLIANCE.md.
+  disclose_ai: true             # append an AI-narration disclosure to descriptions
+  # Delete the local MP4 once YouTube has accepted it. Only fires on a
+  # SUCCESSFUL upload — a failed upload always keeps the file. The small .json
+  # metadata and .jpg thumbnail are kept as a record of what was posted.
+  delete_local_after_upload: true
+  tags_extra: ["shorts", "knowledge", "education", "explained", "storytime", "facts"]
+  # {title} and {hook} are filled in automatically.
+  # Targeted, topic-specific hashtags are appended automatically (see
+  # pipeline._hashtags) — don't hardcode a generic hashtag pile here.
+  description_template: |
+    {hook}
+
+    ▶ The full story of {title}, in under a minute.
+
+    💬 Answer the question in the comments. The best replies shape the next Short.
+
+schedule:
+  videos_per_day: 3
+  # Pakistan time (PKT, UTC+5). Batch generation starts at 18:00
+  times: ["18:00"]
+  # Staggered publication: spaces out releases (e.g. 4 hours apart) so each Short
+  # gets its own dedicated testing window in the YouTube Shorts algorithm, avoiding
+  # burst self-cannibalization.
+  stagger_uploads: false
+  stagger_interval_hours: 4.0
+
+  # Two daily releases (PKT). Each Short is prepared ~1 hour before its time
+  # and goes public exactly at the release time.
+  #   gta6: 3 GTA 6 Shorts at 11:00 (added 19 Nov 2026)
+  #   main: 3 Shorts from channel.niches at 18:00
+  batches:
+    # gta6 11:00 batch removed 4 Dec 2026 at owner's request (median 23 views).
+    - name: main
+      time: "18:00"
+      count: 3
+
+  # After an outage, only catch up this many missed days (older slots are
+  # skipped) so the channel is never flooded with a backlog of uploads.
+  max_catchup_days: 1
+
+  # Random-facts channel: draw across the configured topic pools.
+  campaign: null
+
+# ---------------------------------------------------------------------------
+#  TREND RADAR (added 4 Dec 2026, adapted from YAAS, MIT licence)
+#  share: chance each Short ties its topic to what's trending in searches now
+#  (Google Trends Pakistan + US, Wikipedia most-read). Falls back to the
+#  normal topic pool if nothing fits the niche. Picks: data/trend_picks.json
+#  seo_autocomplete: adds real YouTube search-box phrases as tags.
+# ---------------------------------------------------------------------------
+trends:
+  enabled: true
+  share: 0.34
+  geos: ["PK", "US"]
+  seo_autocomplete: true
+
+# Title Lab (YAAS): writes 6 alternative titles from real YouTube searches and
+# keeps the best-scoring one. Every upload's SEO score is logged in run.log.
+seo:
+  title_lab: true
+
+# Faint channel name on every Short (top-centre, under YouTube's top bar).
+branding:
+  watermark: "FACT-FACTORY"
+
+# ---------------------------------------------------------------------------
+#  VIEWER INTERACTION — turns one-way Shorts into conversations.
+#  first_comment / playlists need the youtube.force-ssl permission: run
+#  `python authorize.py` once (approve in the browser) to switch them on.
+# ---------------------------------------------------------------------------
+engagement:
+  spoken_question: true   # narration ends by asking viewers a short question
+  first_comment: true     # channel posts that question as the first comment
+  playlists: true         # each Short joins a per-niche series playlist
+  subscribe_link: true    # one-click subscribe link in every description
+
+# Optional per-niche overrides, e.g.
+# series:
+#   wildlife:
+#     name: "Wild Animal Facts"
+#     playlist_id: "PLxxxxxxxx"     # use an existing playlist instead of creating one
+
+# Skip weak outputs rather than filling the schedule with empty content.
+quality:
+  require_research: true
+  max_placeholder_ratio: 0.0
+

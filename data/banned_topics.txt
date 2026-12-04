@@ -1,0 +1,6 @@
+# Topics the channel must never make a Short about. One word or phrase per line;
+# any topic title containing it is skipped. Lines starting with # are comments.
+# (Religion is already blocked separately in the script check.)
+gta 6
+gta6
+grand theft auto vi

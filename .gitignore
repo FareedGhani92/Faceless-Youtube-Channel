@@ -1,0 +1,33 @@
+# Secrets
+.env
+credentials/*.json
+credentials/token.json
+
+# Generated media (can be large)
+output/
+work/
+*.mp4
+*.mp3
+*.wav
+*.srt
+*.ass
+
+# State
+data/topics_used.json
+data/last_batch.txt
+logs/*.log
+
+# Large model files (auto-downloaded on first use)
+models/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# OS
+Thumbs.db
+.DS_Store
+.github/
