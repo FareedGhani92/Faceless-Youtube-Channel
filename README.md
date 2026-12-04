@@ -216,3 +216,4 @@ Controlled by the `engagement:` block in `config.yaml`:
 Comments and playlists need the `youtube.force-ssl` permission. Run `.venv/bin/python authorize.py` once and approve it in the browser. Until then those two steps are skipped and uploads continue as normal. The API can't pin comments, so pin a good viewer reply by hand in YouTube Studio.
 
 `schedule.max_catchup_days` (default 1) stops a long outage from flooding the channel with backlog uploads.
+# automate-youtube
